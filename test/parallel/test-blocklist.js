@@ -293,8 +293,11 @@ const util = require('util');
   const ruleList = [
     'Address: IPv4 10.0.0.5',
     'Address: IPv6 ::',
+    'Address: IPv6 2001:db8:85a3::192.0.2.128',
     'Subnet: IPv4 192.168.1.0/24',
     'Subnet: IPv6 8592:757c:efae:4e45::/64',
+    'Subnet: IPv6 2001:db8:85a3::192.0.2.128/64',
+    'Range: IPv6 2001:db8:85a3::192.0.2.128-2001:db8:85a3::192.0.2.129'
   ];
 
   const test2 = new BlockList();
@@ -305,8 +308,11 @@ const util = require('util');
   const bl = new BlockList();
   bl.addAddress('10.0.0.5');
   bl.addAddress('::', 'ipv6');
+  bl.addAddress('2001:db8:85a3::192.0.2.128', 'ipv6');
   bl.addSubnet('192.168.1.0', 24);
   bl.addSubnet('8592:757c:efae:4e45::', 64, 'ipv6');
+  bl.addSubnet('2001:db8:85a3::192.0.2.128', 64, 'ipv6');
+  bl.addRange('2001:db8:85a3::192.0.2.128', '2001:db8:85a3::192.0.2.129', 'ipv6');
 
   // Test invalid inputs (input to fromJSON must be an array of
   // string rules or a serialized json string of an array of
@@ -350,6 +356,7 @@ const util = require('util');
     ['192.168.1.0', 'ipv4', true],
     ['193.168.1.0', 'ipv4', false],
     ['8592:757c:efae:4e45::', 'ipv6', true],
+    ['2001:db8:85a3::192.0.2.128', 'ipv6', true],
     ['1111:1111:1111:1111::', 'ipv6', false],
   ].forEach((i) => {
     assert.strictEqual(bl.check(i[0], i[1]), i[2]);
